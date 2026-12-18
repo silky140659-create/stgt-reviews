@@ -24,15 +24,13 @@
         if (!reviews.length) { el.innerHTML = "<p>No published reviews yet.</p>"; return; }
         el.innerHTML = reviews.map(r => {
           const stars = "★".repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
-          const ratingLine = [
-            r.rating ? `Overall Rating: ${stars} (${r.rating}/5)` : "",
-            r.valueForMoney ? `Value for Money: ${r.valueForMoney}` : ""
-          ].filter(Boolean).join(" · ");
+          const ratingLine = r.rating ? `Overall Rating: ${stars} (${r.rating}/5)` : "";
 
           const details = [
             r.name ? `Golfer / Group Name: ${r.name}` : "",
             r.destinations ? `Destinations: ${r.destinations}` : "",
             r.date ? `Date of Trip: ${formatDateDisplay(r.date)}` : "",
+            r.valueForMoney ? `Pricing: ${r.valueForMoney}` : "",
             r.course ? `Favourite Course: ${r.course}` : ""
           ].filter(Boolean);
 
